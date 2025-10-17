@@ -1,0 +1,16 @@
+[Unit]
+Description=IPv6 TCP+UDP Port Forwarder (socat)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/ip6-forward.env
+ExecStart=/usr/local/bin/ip6-forward-run.sh
+Restart=always
+RestartSec=2
+KillMode=control-group
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=multi-user.target
